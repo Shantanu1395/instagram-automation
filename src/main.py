@@ -1,5 +1,6 @@
 import os
 import sys
+import json
 # Add current directory to path so imports work
 sys.path.append(os.getcwd())
 
@@ -36,8 +37,19 @@ def main():
 
     # Start tracking
     start_time = time.time()
-    psutil.cpu_percent(interval=None) # Initialize CPU tracking
+    psutil.cpu_percent(interval=None) 
     
+    # 0. Load Cache for Idempotency
+    cache_file = "data/processed_posts.json"
+    cache = {}
+    if os.path.exists(cache_file):
+        try:
+            with open(cache_file, "r") as f:
+                cache = json.load(f)
+            print(f"Loaded cache with {len(cache)} existing post dates.")
+        except Exception as e:
+            print(f"Could not load cache: {e}")
+
     # Initialize Browser
     headless_mode = os.getenv("HEADLESS", "false").lower() == "true"
     print(f"Starting Browser (Headless: {headless_mode})...")
@@ -46,11 +58,8 @@ def main():
     
     try:
         bot = InstagramBot(page)
-        
-        # 1. Login
         bot.login_if_needed(username, password)
         
-        # 2. Load influencers from need_updates.txt
         input_file = "need_updates.txt"
         if not os.path.exists(input_file):
             print(f"Error: {input_file} not found.")
@@ -59,46 +68,69 @@ def main():
         with open(input_file, "r") as f:
             influencers = [line.strip() for line in f if line.strip()]
         
-        print(f"Checking {len(influencers)} influencers for updates in the last 24 hours...")
+        print(f"Checking {len(influencers)} influencers...")
         
-        # 3. Check Posts
-        output_results = []
+        detailed_results = []
+        recent_only_results = []
+        
         for i, user in enumerate(influencers):
             print(f"\n[{i+1}/{len(influencers)}] Processing @{user}...")
-            # check_posts_for_user now returns a list of dictionaries with date and status
-            all_posts = bot.check_posts_for_user(user, days=1, max_posts=6)
+            all_posts = bot.check_posts_for_user(user, days=1, max_posts=6, cache=cache)
             
             user_log = [f"@{user}:"]
-            recent_found = False
+            user_recent_links = []
             
             if all_posts:
                 for p in all_posts:
                     status = "[RECENT]" if p['is_recent'] else "[OLD]"
-                    if p['is_recent']: recent_found = True
+                    if p['is_recent']:
+                        user_recent_links.append(f"  - {p['url']}")
                     user_log.append(f"  {status} {p['date']} - {p['url']}")
             else:
                 user_log.append("  No posts found on profile.")
             
-            if not recent_found and all_posts:
-                 user_log.append("  (No posts in the last 24h among top 6)")
+            if not user_recent_links and all_posts:
+                  user_log.append("  (No posts in the last 24h among top 6)")
                  
-            output_results.append("\n".join(user_log))
+            detailed_results.append("\n".join(user_log))
+            
+            if user_recent_links:
+                header = f"@{user}:"
+                recent_only_results.append(f"{header}\n" + "\n".join(user_recent_links))
         
-        # 4. Save Final Report
+        # 4. Save Detailed Report
         with open("influencer_updates_last_24h.txt", "w") as f:
             f.write("=== Instagram Updates Detailed Report (Last 24 Hours) ===\n")
             f.write(f"Generated at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
-            f.write("\n\n".join(output_results))
+            f.write("\n\n".join(detailed_results))
+
+        # 5. Save Recent Links Only Report
+        with open("recent_links_only.txt", "w") as f:
+            f.write("=== Recent Instagram Links Only (Last 24 Hours) ===\n")
+            f.write(f"Generated at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
+            if recent_only_results:
+                f.write("\n\n".join(recent_only_results))
+            else:
+                f.write("No new updates found in this run.")
+
+        # 6. Save Updated Cache
+        if not os.path.exists("data"): os.makedirs("data")
+        with open(cache_file, "w") as f:
+            json.dump(cache, f, indent=2)
         
-        print("\n✅ Job Complete. Detailed report saved to influencer_updates_last_24h.txt")
+        print(f"\n✅ Job Complete.")
+        print("   - Detailed report: influencer_updates_last_24h.txt")
+        print("   - Recent links:    recent_links_only.txt")
+        print(f"   - Cache updated:   {cache_file}")
         
     except KeyboardInterrupt:
         print("\nJob interrupted by user.")
     except Exception as e:
         print(f"Critical Error: {e}")
-        page.screenshot(path="fatal_error.png")
+        try: page.screenshot(path="data/fatal_error.png")
+        except: pass
     finally:
-        # Performance Report
+        # Performance Report (Same as before)
         end_time = time.time()
         elapsed = end_time - start_time
         stats = get_process_stats()
@@ -110,9 +142,8 @@ def main():
         print(f"CPU Threads:  {psutil.cpu_count()} logical cores")
         print("="*40)
         
-        print("\nClosing browser properly to ensure no ghost processes...")
+        print("\nClosing browser...")
         browser_mgr.close()
-        # Small delay to let browser processes exit
         time.sleep(1)
 
 if __name__ == "__main__":

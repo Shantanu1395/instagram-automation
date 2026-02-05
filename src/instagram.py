@@ -121,15 +121,24 @@ class InstagramBot:
             self._capture_failure("get_following")
             raise e
 
-    def check_posts_for_user(self, username, days=1, max_posts=6):
+    def check_posts_for_user(self, username, days=1, max_posts=6, cache=None):
+        """
+        Checks the top max_posts of a user for activity within the last 'days'.
+        Uses 'cache' (dict) to avoid re-navigating to old posts.
+        """
         print(f"Checking posts for {username}...")
+        if cache is None:
+            cache = {}
+            
         try:
             self.page.goto(f"https://www.instagram.com/{username}/", wait_until="domcontentloaded")
             
-            time.sleep(5) # Let it load
-            self.page.mouse.wheel(0, 500)
-            time.sleep(1)
+            # Brief wait then scroll to trigger grid loading
+            time.sleep(3)
+            self.page.mouse.wheel(0, 1000)
+            time.sleep(2)
 
+            # Check for private account (simple text check)
             if "This Account is Private" in self.page.content():
                 print(f"Skipping {username} (Private)")
                 return []
@@ -151,12 +160,8 @@ class InstagramBot:
                 # Must be a post/reel/tv and NOT junk
                 if any(p in clean_url for p in ["/p/", "/reel/", "/tv/"]):
                     if not any(j in clean_url for j in junk_patterns):
-                        # Core logic: Post URLs are /{username}/p/CODE/ or /p/CODE/
-                        # They should NOT be long tracking links or nested comments
-                        # We also want to skip links that are actually just the username link (if they have /p/ in profile name?)
                         if clean_url not in seen_base_urls:
                             parts = clean_url.replace("https://www.instagram.com", "").strip("/").split("/")
-                            # Example parts: ['p', 'CODE'] or ['username', 'reel', 'CODE']
                             if 1 <= len(parts) <= 3:
                                 unique_urls.append(clean_url)
                                 seen_base_urls.add(clean_url)
@@ -172,6 +177,26 @@ class InstagramBot:
             all_checked_data = [] 
             
             for post_url in unique_urls:
+                # OPTIMIZATION: Check if we already have this date in cache
+                cached_date_str = cache.get(post_url)
+                
+                if cached_date_str:
+                    try:
+                        post_date = datetime.fromisoformat(cached_date_str)
+                        is_recent = post_date > cutoff_date.replace(tzinfo=None)
+                        
+                        info = {
+                            "url": post_url,
+                            "date": cached_date_str,
+                            "is_recent": is_recent
+                        }
+                        all_checked_data.append(info)
+                        print(f"  ⚡️ Cached: {post_url} ({cached_date_str}) {'[RECENT]' if is_recent else '[OLD]'}")
+                        continue # Skip navigation!
+                    except ValueError:
+                        pass # If cache is corrupt, just re-fetch
+                
+                # If not cached, navigate and fetch
                 self.page.goto(post_url, wait_until="domcontentloaded")
                 try:
                     self.page.wait_for_selector("time[datetime]", timeout=5000)
@@ -183,15 +208,19 @@ class InstagramBot:
                     post_date = datetime.fromisoformat(dt_str.replace('Z', '+00:00')).replace(tzinfo=None)
                     is_recent = post_date > cutoff_date.replace(tzinfo=None)
                     
+                    date_str = post_date.strftime("%Y-%m-%d %H:%M:%S")
                     info = {
                         "url": post_url,
-                        "date": post_date.strftime("%Y-%m-%d %H:%M:%S"),
+                        "date": date_str,
                         "is_recent": is_recent
                     }
                     all_checked_data.append(info)
                     
+                    # Update the cache object (it's passed by reference)
+                    cache[post_url] = date_str
+                    
                     status_icon = "✅" if is_recent else "⚪️"
-                    print(f"  {status_icon} {post_url} ({info['date']})")
+                    print(f"  {status_icon} {post_url} ({date_str})")
 
                 except Exception as e:
                      print(f"  Error checking post {post_url}: {e}")
