@@ -1,60 +1,220 @@
-=== Instagram Updates (Last 24 Hours) ===
+=== Instagram Updates Detailed Report (Last 24 Hours) ===
+Generated at: 2026-02-05 20:24:27
 
-@aiwithbhushan: No recent posts in last 24h.
+@aiwithbhushan:
+  [OLD] 2025-12-07 14:23:27 - https://www.instagram.com/aiwithbhushan/reel/DR9yQo4DHYc
+  [OLD] 2025-09-23 15:34:59 - https://www.instagram.com/aiwithbhushan/reel/DO8y7TFk1pr
+  [OLD] 2025-07-08 15:44:08 - https://www.instagram.com/aiwithbhushan/reel/DL2itHVT3HC
+  [RECENT] 2026-02-05 12:33:34 - https://www.instagram.com/aiwithbhushan/reel/DUYFPbBCHpt
+  [OLD] 2026-02-04 14:50:46 - https://www.instagram.com/aiwithbhushan/reel/DUVwUPXE3vt
+  [OLD] 2026-02-03 13:11:13 - https://www.instagram.com/aiwithbhushan/reel/DUTAJb4DC_y
 
 @ai.w.raj:
-  - https://www.instagram.com/ai.w.raj/reel/DUYDEnikZ-6/
+  [RECENT] 2026-02-05 12:16:05 - https://www.instagram.com/ai.w.raj/reel/DUYDEnikZ-6
+  [OLD] 2026-02-01 08:19:57 - https://www.instagram.com/ai.w.raj/reel/DUNVMDTEcQB
+  [OLD] 2026-01-30 16:07:36 - https://www.instagram.com/ai.w.raj/reel/DUJBEMnkWLD
+  [OLD] 2026-01-29 14:01:00 - https://www.instagram.com/ai.w.raj/reel/DUGN-4mERI6
+  [OLD] 2026-01-23 13:10:38 - https://www.instagram.com/ai.w.raj/reel/DT2rByYkXQo
+  [OLD] 2026-01-23 08:10:33 - https://www.instagram.com/ai.w.raj/reel/DT2I73ckVta
 
-@v.i.s.h.ai: No recent posts in last 24h.
+@v.i.s.h.ai:
+  [OLD] 2026-02-02 15:34:08 - https://www.instagram.com/v.i.s.h.ai/p/DUQfqLnk-py
+  [OLD] 2025-10-28 15:01:03 - https://www.instagram.com/v.i.s.h.ai/p/DQW3A_nE45G
+  [RECENT] 2026-02-05 12:30:04 - https://www.instagram.com/v.i.s.h.ai/reel/DUYFSeCk-6P
+  [OLD] 2026-02-04 13:49:59 - https://www.instagram.com/v.i.s.h.ai/reel/DUVgd9Ak90h
+  [OLD] 2026-02-03 12:30:03 - https://www.instagram.com/v.i.s.h.ai/reel/DUS7pq_EzWI
+  [OLD] 2026-02-02 12:30:03 - https://www.instagram.com/v.i.s.h.ai/reel/DUQW3xsE7A_
 
-@officeoptout: No recent posts in last 24h.
+@officeoptout:
+  [OLD] 2026-02-02 15:28:16 - https://www.instagram.com/officeoptout/reel/DUQrMhqAYnM
+  [OLD] 2026-01-29 15:47:03 - https://www.instagram.com/officeoptout/reel/DUGaHiQjCDL
+  [OLD] 2026-01-23 12:02:04 - https://www.instagram.com/officeoptout/reel/DT2jm0CjMCN
+  [OLD] 2026-01-19 14:09:30 - https://www.instagram.com/officeoptout/reel/DTse-PJASZi
+  [OLD] 2026-01-16 13:25:54 - https://www.instagram.com/officeoptout/reel/DTkrc23gRPn
+  [OLD] 2026-01-12 14:58:41 - https://www.instagram.com/officeoptout/reel/DTajCp1DGSa
+  (No posts in the last 24h among top 6)
 
 @sourcetms:
-  - https://www.instagram.com/sourcetms/reel/DUYBvARDKZl/
+  [RECENT] 2026-02-05 12:01:51 - https://www.instagram.com/sourcetms/reel/DUYBvARDKZl
+  [OLD] 2026-01-28 14:52:50 - https://www.instagram.com/sourcetms/reel/DUDvFE5jLbw
+  [OLD] 2026-02-04 08:26:09 - https://www.instagram.com/sourcetms/reel/DUVEQurjKBK
+  [OLD] 2026-01-29 10:10:26 - https://www.instagram.com/sourcetms/reel/DUFznFIjHld
+  [OLD] 2026-01-28 23:24:54 - https://www.instagram.com/sourcetms/reel/DUEpsbijJO9
+  [OLD] 2026-01-27 13:34:52 - https://www.instagram.com/sourcetms/reel/DUBBVaCDGwq
 
 @benkimball.ai:
-  - https://www.instagram.com/benkimball.ai/reel/DUXP6x-jAXY/
+  [RECENT] 2026-02-05 04:44:23 - https://www.instagram.com/benkimball.ai/reel/DUXP6x-jAXY
+  [OLD] 2026-02-04 02:48:46 - https://www.instagram.com/benkimball.ai/reel/DUUd4kWjLjT
+  [OLD] 2026-02-03 02:52:19 - https://www.instagram.com/benkimball.ai/reel/DUR5gYOjw61
+  [OLD] 2026-01-31 06:21:59 - https://www.instagram.com/benkimball.ai/reel/DUKjHAeDLsH
+  [OLD] 2026-01-30 05:22:30 - https://www.instagram.com/benkimball.ai/reel/DUH3g5TFOEm
+  [OLD] 2026-01-28 23:40:29 - https://www.instagram.com/benkimball.ai/reel/DUErfo_Em9w
 
-@ohneis652: No recent posts in last 24h.
+@ohneis652:
+  [OLD] 2025-11-18 00:14:03 - https://www.instagram.com/ohneis652/p/DRLWMvoErnE
+  [OLD] 2025-09-10 12:20:26 - https://www.instagram.com/ohneis652/reel/DOa-WRBD_zY
+  [OLD] 2025-05-19 19:51:09 - https://www.instagram.com/ohneis652/reel/DJ2PQoqiHfe
+  [RECENT] 2026-02-05 10:58:56 - https://www.instagram.com/ohneis.lib/p/DUX6zPKjJcI
+  [RECENT] 2026-02-05 09:30:41 - https://www.instagram.com/ohneis652/reel/DUXwlRdDxly
+  [OLD] 2026-02-02 12:15:56 - https://www.instagram.com/ohneis652/reel/DUQU-8Wkvov
 
-@angus.sewell: No recent posts in last 24h.
+@angus.sewell:
+  [OLD] 2026-02-03 16:07:20 - https://www.instagram.com/angus.sewell/reel/DUTUaDukXbM
+  [OLD] 2026-02-01 15:15:13 - https://www.instagram.com/angus.sewell/reel/DUODsbFkTC3
+  [OLD] 2026-02-01 17:02:12 - https://www.instagram.com/angus.sewell/reel/DUORBwPkYOs
+  [OLD] 2026-01-31 15:58:23 - https://www.instagram.com/angus.sewell/reel/DULk9-7ERAY
+  [OLD] 2026-01-30 15:47:10 - https://www.instagram.com/angus.sewell/reel/DUI-49ckTI2
+  [OLD] 2026-01-29 17:23:53 - https://www.instagram.com/angus.sewell/reel/DUGlQw7kfee
+  (No posts in the last 24h among top 6)
 
-@ayushman.pandita: No recent posts in last 24h.
+@ayushman.pandita:
+  [OLD] 2026-02-04 13:21:45 - https://www.instagram.com/ayushman.pandita/reel/DUVmLDXEsyy
+  [OLD] 2026-02-03 16:01:16 - https://www.instagram.com/ayushman.pandita/reel/DUTTsOtkvOK
+  [OLD] 2026-02-02 06:16:28 - https://www.instagram.com/ayushman.pandita/reel/DUPr-d6kT7R
+  [OLD] 2026-02-02 15:00:53 - https://www.instagram.com/ayushman.pandita/reel/DUQn-s1Evt-
+  [OLD] 2026-02-01 11:38:52 - https://www.instagram.com/ayushman.pandita/reel/DUNr0vdEo69
+  [OLD] 2026-02-02 19:56:08 - https://www.instagram.com/sanahtizer/reel/DUMqBOwDEUD
+  (No posts in the last 24h among top 6)
 
-@thevarunmayya: No recent posts in last 24h.
+@thevarunmayya:
+  [OLD] 2025-04-04 15:17:20 - https://www.instagram.com/thevarunmayya/reel/DIB4N7-oJ-m
+  [OLD] 2025-01-13 13:06:51 - https://www.instagram.com/thevarunmayya/reel/DExE3UOhUoq
+  [OLD] 2024-05-16 15:54:06 - https://www.instagram.com/thevarunmayya/reel/C7CPlnDLW9W
+  [OLD] 2026-02-03 16:24:48 - https://www.instagram.com/thevarunmayya/reel/DUTWdFWAXa1
+  [OLD] 2026-02-02 14:01:14 - https://www.instagram.com/thevarunmayya/reel/DUQg2COAYG7
+  [OLD] 2026-02-01 09:48:31 - https://www.instagram.com/thevarunmayya/reel/DUNfbi7AfIA
+  (No posts in the last 24h among top 6)
 
-@ahnstoppable_tech: No recent posts in last 24h.
+@ahnstoppable_tech:
+  [OLD] 2025-11-30 01:55:47 - https://www.instagram.com/ahnstoppable_tech/p/DRqbYcMDGmk
+  [RECENT] 2026-02-04 20:55:50 - https://www.instagram.com/ahnstoppable_tech/reel/DUWaK-El4WP
+  [OLD] 2026-02-03 20:04:27 - https://www.instagram.com/ahnstoppable_tech/reel/DUTvcjhDywY
+  [OLD] 2026-02-01 16:40:40 - https://www.instagram.com/ahnstoppable_tech/reel/DUOOkt8jOdq
+  [OLD] 2026-01-31 16:50:53 - https://www.instagram.com/ahnstoppable_tech/reel/DULq3hIDNHm
+  [OLD] 2026-01-24 19:15:38 - https://www.instagram.com/ahnstoppable_tech/reel/DT54RIjkjZU
 
-@okaashish: No recent posts in last 24h.
+@okaashish:
+  No posts found on profile.
 
-@parasmadan.in: No recent posts in last 24h.
+@parasmadan.in:
+  [OLD] 2025-05-17 12:55:38 - https://www.instagram.com/parasmadan.in/p/DJwV6ldBrSP
+  [OLD] 2026-01-02 06:06:07 - https://www.instagram.com/parasmadan.in/p/C7RjrmshjUy
+  [OLD] 2024-03-19 12:07:02 - https://www.instagram.com/parasmadan.in/p/C4sfr9mRO1I
+  [OLD] 2026-02-04 12:27:06 - https://www.instagram.com/parasmadan.in/reel/DUVfPDCkj3F
+  [OLD] 2026-02-03 12:21:14 - https://www.instagram.com/parasmadan.in/reel/DUS6d0okgsv
+  [OLD] 2026-02-02 12:23:40 - https://www.instagram.com/parasmadan.in/reel/DUQV7i0ktMp
+  (No posts in the last 24h among top 6)
 
-@aifornontechies: No recent posts in last 24h.
+@aifornontechies:
+  [OLD] 2026-02-04 16:27:52 - https://www.instagram.com/aifornontechies/reel/DUV7kcfj6tC
+  [OLD] 2026-02-03 16:40:52 - https://www.instagram.com/aifornontechies/reel/DUTYQGRj6yU
+  [OLD] 2026-02-02 16:42:52 - https://www.instagram.com/aifornontechies/reel/DUQzsBmgfUq
+  [OLD] 2026-01-31 17:23:51 - https://www.instagram.com/aifornontechies/reel/DULuyemCkKt
+  [OLD] 2026-01-30 16:51:52 - https://www.instagram.com/aifornontechies/reel/DUJGVITjYb8
+  [OLD] 2026-01-29 23:56:51 - https://www.instagram.com/aifornontechies/reel/DUHSA27gh0S
+  (No posts in the last 24h among top 6)
 
-@codewithnishchal: No recent posts in last 24h.
+@codewithnishchal:
+  [OLD] 2026-02-04 18:31:56 - https://www.instagram.com/codewithnishchal/reel/DUVYt-ZEQjL
+  [OLD] 2026-02-02 11:33:15 - https://www.instagram.com/codewithnishchal/reel/DUQQMbGiME6
+  [OLD] 2026-01-31 11:30:04 - https://www.instagram.com/codewithnishchal/reel/DULGb1TgnR7
+  [OLD] 2026-01-30 11:31:47 - https://www.instagram.com/codewithnishchal/reel/DUIhehDkcsI
+  [OLD] 2026-01-29 08:25:05 - https://www.instagram.com/codewithnishchal/p/DUFnoJRiE89
+  [OLD] 2026-01-28 11:30:04 - https://www.instagram.com/codewithnishchal/reel/DUDYDd9Ap05
+  (No posts in the last 24h among top 6)
 
-@rourkeheath: No recent posts in last 24h.
+@rourkeheath:
+  [OLD] 2025-06-07 13:40:28 - https://www.instagram.com/rourkeheath/reel/DKmf4zrtyGF
+  [OLD] 2025-02-24 09:15:53 - https://www.instagram.com/rourkeheath/reel/DGczwtVgzhE
+  [OLD] 2025-03-15 09:10:44 - https://www.instagram.com/rourkeheath/reel/DHNuUidAh1x
+  [OLD] 2026-02-04 15:28:18 - https://www.instagram.com/rourkeheath/reel/DUV0z3njACH
+  [OLD] 2026-02-02 13:26:49 - https://www.instagram.com/rourkeheath/reel/DUQcxGTDMSd
+  [OLD] 2026-01-30 15:30:21 - https://www.instagram.com/rourkeheath/reel/DUI9EQ3DMV2
+  (No posts in the last 24h among top 6)
 
-@thevibefounder: No recent posts in last 24h.
+@thevibefounder:
+  [OLD] 2026-02-04 17:29:55 - https://www.instagram.com/thevibefounder/reel/DUWCuAlkk_n
+  [OLD] 2026-02-03 16:41:56 - https://www.instagram.com/thevibefounder/reel/DUTYZRsEg-w
+  [OLD] 2026-02-02 20:19:09 - https://www.instagram.com/thevibefounder/reel/DURMfagDlOR
+  [OLD] 2026-01-31 19:35:31 - https://www.instagram.com/thevibefounder/reel/DUL959qEqEI
+  [OLD] 2026-01-31 21:26:35 - https://www.instagram.com/thevibefounder/reel/DULeAzJEks3
+  [OLD] 2026-01-31 21:27:20 - https://www.instagram.com/thevibefounder/p/DUK36C-kmnL
+  (No posts in the last 24h among top 6)
 
-@techie007: No recent posts in last 24h.
+@techie007:
+  No posts found on profile.
 
 @sebintel:
-  - https://www.instagram.com/sebintel/reel/DUYI1UuDw13/
+  [RECENT] 2026-02-05 13:13:40 - https://www.instagram.com/sebintel/reel/DUYI1UuDw13
+  [RECENT] 2026-02-05 09:24:41 - https://www.instagram.com/sebintel/reel/DUXvOHEjxrv
+  [OLD] 2026-02-04 10:04:33 - https://www.instagram.com/sebintel/reel/DUVN8OzD2it
+  [OLD] 2026-02-03 13:43:14 - https://www.instagram.com/sebintel/reel/DUTDmzVD26V
+  [OLD] 2026-02-02 13:29:01 - https://www.instagram.com/sebintel/reel/DUQdKH9DzVn
+  [OLD] 2026-02-02 10:42:47 - https://www.instagram.com/sebintel/p/DUQKkQpDXr1
 
-@iamkylebalmer: No recent posts in last 24h.
+@iamkylebalmer:
+  [OLD] 2026-01-13 22:32:12 - https://www.instagram.com/iamkylebalmer/reel/DTa69EMEWIR
+  [OLD] 2025-11-28 15:20:41 - https://www.instagram.com/iamkylebalmer/reel/DRmtiw1jL7p
+  [RECENT] 2026-02-05 13:46:14 - https://www.instagram.com/iamkylebalmer/reel/DUYN5vAjE9e
+  [RECENT] 2026-02-05 13:08:04 - https://www.instagram.com/iamkylebalmer/reel/DUYJif0DNXq
+  [RECENT] 2026-02-05 03:48:00 - https://www.instagram.com/iamkylebalmer/reel/DUXJbkfgBg8
+  [RECENT] 2026-02-04 21:53:15 - https://www.instagram.com/iamkylebalmer/reel/DUWg0JalOMK
 
-@iharnoor: No recent posts in last 24h.
+@iharnoor:
+  [OLD] 2025-07-04 16:21:04 - https://www.instagram.com/iharnoor/reel/DLsT1ELNgh7
+  [OLD] 2024-01-01 03:47:37 - https://www.instagram.com/iharnoor/reel/C1iwU10RQ9F
+  [RECENT] 2026-02-04 23:40:03 - https://www.instagram.com/iharnoor/reel/DUWtLgegIZ2
+  [OLD] 2026-02-04 14:05:03 - https://www.instagram.com/iharnoor/reel/DUVrXuugGdO
+  [OLD] 2026-02-04 05:03:50 - https://www.instagram.com/iharnoor/reel/DUUtEI1gDMk
+  [OLD] 2026-02-03 08:12:16 - https://www.instagram.com/iharnoor/reel/DUSeFe9kgVZ
 
-@perrikaryal: No recent posts in last 24h.
+@perrikaryal:
+  [OLD] 2025-05-19 16:54:43 - https://www.instagram.com/perrikaryal/reel/DJ17GPHIH7p
+  [OLD] 2025-03-24 16:00:49 - https://www.instagram.com/perrikaryal/reel/DHlof9holRf
+  [OLD] 2024-08-21 10:56:56 - https://www.instagram.com/perrikaryal/reel/C-7dRiotxPT
+  [OLD] 2026-02-03 01:35:57 - https://www.instagram.com/perrikaryal/reel/DURwHeECLbj
+  [OLD] 2026-01-25 13:37:35 - https://www.instagram.com/perrikaryal/reel/DT74Bt1je5l
+  [OLD] 2026-01-23 23:48:35 - https://www.instagram.com/perrikaryal/reel/DT30aSJDYUp
+  (No posts in the last 24h among top 6)
 
-@bimleshgundurao: No recent posts in last 24h.
+@bimleshgundurao:
+  [RECENT] 2026-02-05 14:37:13 - https://www.instagram.com/bimleshgundurao/reel/DUYTswkE9QO
+  [OLD] 2026-02-03 16:31:05 - https://www.instagram.com/bimleshgundurao/reel/DUTW6a3E8ta
+  [OLD] 2026-02-03 06:16:36 - https://www.instagram.com/bimleshgundurao/reel/DUSQvh9E54l
+  [OLD] 2026-01-30 14:27:54 - https://www.instagram.com/bimleshgundurao/reel/DUI1nMAk6Le
+  [OLD] 2026-01-29 12:35:42 - https://www.instagram.com/bimleshgundurao/reel/DUGD-2pk4qj
+  [OLD] 2026-01-26 12:59:26 - https://www.instagram.com/bimleshgundurao/p/DT-YpFrE1Tq
 
-@side_end_developer__: No recent posts in last 24h.
+@side_end_developer__:
+  [OLD] 2026-02-04 14:50:29 - https://www.instagram.com/side_end_developer__/reel/DUVwNIdkgDW
+  [OLD] 2026-01-29 15:29:57 - https://www.instagram.com/side_end_developer__/reel/DUGX_yPkgYx
+  [OLD] 2026-01-25 12:39:09 - https://www.instagram.com/side_end_developer__/reel/DT7w1njEo69
+  [OLD] 2026-01-23 13:24:04 - https://www.instagram.com/side_end_developer__/reel/DT2s4RRkuOL
+  [OLD] 2026-01-20 12:58:56 - https://www.instagram.com/side_end_developer__/p/DTu70E3Egr3
+  [OLD] 2026-01-19 13:17:31 - https://www.instagram.com/side_end_developer__/reel/DTsY6YQElHo
+  (No posts in the last 24h among top 6)
 
-@theaisurfer: No recent posts in last 24h.
+@theaisurfer:
+  [OLD] 2025-06-18 01:00:05 - https://www.instagram.com/theaisurfer/reel/DLBd54MyCqL
+  [OLD] 2026-02-03 04:15:26 - https://www.instagram.com/theaisurfer/reel/DUSC-b8gdTz
+  [OLD] 2026-02-02 17:04:30 - https://www.instagram.com/theaisurfer/reel/DUQ2LEyDHL2
+  [OLD] 2026-02-01 01:02:07 - https://www.instagram.com/theaisurfer/reel/DUMjQ9oEguZ
+  [OLD] 2026-01-31 01:02:08 - https://www.instagram.com/theaisurfer/reel/DUJ-eBSj6Ur
+  [OLD] 2026-01-30 01:02:11 - https://www.instagram.com/theaisurfer/reel/DUHZrmHiVWf
+  (No posts in the last 24h among top 6)
 
 @20vchq:
-  - https://www.instagram.com/20vchq/reel/DUXRy4GiIIs/
+  [RECENT] 2026-02-05 05:00:06 - https://www.instagram.com/20vchq/reel/DUXRy4GiIIs
+  [OLD] 2026-02-04 15:57:51 - https://www.instagram.com/20vchq/reel/DUV33sgj9fc
+  [OLD] 2026-02-04 05:00:04 - https://www.instagram.com/20vchq/reel/DUUs_AjjSEx
+  [OLD] 2026-02-03 21:20:44 - https://www.instagram.com/20vchq/p/DUT4XxDjZOZ
+  [OLD] 2026-02-02 00:40:47 - https://www.instagram.com/20vchq/reel/DUPFgQ2iMw5
+  [OLD] 2026-02-03 15:00:05 - https://www.instagram.com/20vchq/reel/DUTM1mAjS9G
 
-@mattganzak: No recent posts in last 24h.
+@mattganzak:
+  [OLD] 2025-11-06 20:52:33 - https://www.instagram.com/mattganzak/p/DQuqZRyj8Ju
+  [RECENT] 2026-02-04 20:26:07 - https://www.instagram.com/mattganzak/reel/DUWWceZAffb
+  [OLD] 2026-02-04 16:34:37 - https://www.instagram.com/mattganzak/reel/DUV8Ipvju8E
+  [OLD] 2026-02-03 23:44:07 - https://www.instagram.com/mattganzak/reel/DUUIl1vAX3p
+  [OLD] 2026-02-03 19:48:15 - https://www.instagram.com/mattganzak/reel/DUTtlmIgQ4-
+  [OLD] 2026-02-02 23:01:19 - https://www.instagram.com/mattganzak/reel/DURe01-AaUF

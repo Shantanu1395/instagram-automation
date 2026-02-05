@@ -86,18 +86,6 @@ class InstagramBot:
             # Wait for modal
             self.page.wait_for_selector(self.selectors['following_modal']['modal_dialog'])
             
-            modal_xpath = "//div[@role='dialog']//div[@class='xyi19xy x1ccrb07 x1xfsgkm x14yjl9h x18nykt9 x6s0dn4 x972fbf xcfux6l x1qhh985 xm0m39n x9f619 x78zum5 xl56j7k x224287']"
-             # Note: Selectors for the scrolling container are tricky and change often. 
-             # usually it is the div containing the list items.
-            
-            # We will scroll until we hit the bottom or a limit
-            # For robustness, let's just grab visible ones and scroll a bit.
-            # The User requested "all channels", which implies a full scroll.
-            
-            scroll_box = self.page.locator("div[role='dialog'] div[style*='height']").first
-            # This selector is very brittle. A better way involves finding the direct parent of list items.
-            
-            # Let's try locating the list items and scrolling the last one into view
             last_count = 0
             retries = 0
             
@@ -125,11 +113,7 @@ class InstagramBot:
                     retries = 0
                 
                 last_count = count
-                time.sleep(1) # Be nice
-                
-                # if len(users) > 50: # Safety cap removed for full list fetch
-                #      print("Safety cap reached (50 users).")
-                #      break
+                time.sleep(1) 
 
             return list(users)
 
@@ -139,100 +123,80 @@ class InstagramBot:
 
     def check_posts_for_user(self, username, days=1, max_posts=6):
         print(f"Checking posts for {username}...")
-        recent_posts = []
         try:
-            # Navigate with a safer wait condition
             self.page.goto(f"https://www.instagram.com/{username}/", wait_until="domcontentloaded")
             
-            # Short wait for any blockers/hydration
-            time.sleep(2)
+            time.sleep(5) # Let it load
+            self.page.mouse.wheel(0, 500)
+            time.sleep(1)
 
-            # Check for private account
             if "This Account is Private" in self.page.content():
                 print(f"Skipping {username} (Private)")
                 return []
 
-            # WAIT for at least one post to appear, or the 'No posts yet' text
-            try:
-                # Wait up to 15 seconds for a post anchor (p, reel, tv) or empty state
-                # using href* to match /username/p/ style links
-                self.page.wait_for_selector("a[href*='/p/'], a[href*='/reel/'], a[href*='/tv/'], div._aa_j", timeout=15000)
-            except TimeoutError:
-                print(f"  Timeout waiting for posts on {username}")
-                # Debug: what links DO exist?
-                try:
-                    all_links = self.page.locator("a").all()[:20]
-                    print(f"  Debug: First 20 links found on page:")
-                    for l in all_links:
-                        print(f"    - {l.get_attribute('href')}")
-                except:
-                    pass
-                
-                self._capture_failure(f"no_posts_found_{username}")
-                return []
-
-            # Now safe to grab links
-            # Get all links that look like posts
-            all_elements = self.page.locator("a").all()
-            post_links = []
-            seen_hrefs = set()
-            for link in all_elements:
+            # Find ALL links and filter for actual post/reel content
+            all_links = self.page.locator("a").all()
+            unique_urls = []
+            seen_base_urls = set()
+            
+            junk_patterns = ["/c/", "/legal/", "/careers/", "/about/", "/accounts/", "/meta_verified/", "facebook.com", "threads.net", "/explore/", "/tags/"]
+            
+            for link in all_links:
                 href = link.get_attribute("href")
-                if href and ("/p/" in href or "/reel/" in href or "/tv/" in href):
-                    # Clean the href (remove query params if any)
-                    clean_href = href.split('?')[0].rstrip('/')
-                    if clean_href not in seen_hrefs:
-                        post_links.append(link)
-                        seen_hrefs.add(clean_href)
-                if len(post_links) >= max_posts:
+                if not href: continue
+                
+                full_url = href if href.startswith("http") else f"https://www.instagram.com{href}"
+                clean_url = full_url.split('?')[0].rstrip('/')
+                
+                # Must be a post/reel/tv and NOT junk
+                if any(p in clean_url for p in ["/p/", "/reel/", "/tv/"]):
+                    if not any(j in clean_url for j in junk_patterns):
+                        # Core logic: Post URLs are /{username}/p/CODE/ or /p/CODE/
+                        # They should NOT be long tracking links or nested comments
+                        # We also want to skip links that are actually just the username link (if they have /p/ in profile name?)
+                        if clean_url not in seen_base_urls:
+                            parts = clean_url.replace("https://www.instagram.com", "").strip("/").split("/")
+                            # Example parts: ['p', 'CODE'] or ['username', 'reel', 'CODE']
+                            if 1 <= len(parts) <= 3:
+                                unique_urls.append(clean_url)
+                                seen_base_urls.add(clean_url)
+                            
+                if len(unique_urls) >= max_posts:
                     break
             
-            if not post_links:
-                print(f"  No post links extracted for {username}. Found {len(all_elements)} total links.")
+            if not unique_urls:
+                print(f"  No valid posts found in extracted links for {username}")
                 return []
-
-            cutoff_date = datetime.now() - timedelta(days=days)
             
-            for link in post_links:
-                url = link.get_attribute("href")
-                if not url: continue
-                
-                # Robust full URL construction
-                if url.startswith("http"):
-                    full_url = url
-                else:
-                    full_url = f"https://www.instagram.com{url}"
-                
-                # Filter out obvious non-post links that might have slipped through
-                if "/explore/" in full_url or "/tags/" in full_url:
-                    continue
-                
-                # Navigate to post
-                self.page.goto(full_url, wait_until="domcontentloaded")
-                
-                # Wait for timestamp
+            cutoff_date = datetime.now() - timedelta(days=days)
+            all_checked_data = [] 
+            
+            for post_url in unique_urls:
+                self.page.goto(post_url, wait_until="domcontentloaded")
                 try:
-                    self.page.wait_for_selector(self.selectors['post']['time_element'], timeout=3000)
-                    time_element = self.page.locator(self.selectors['post']['time_element']).first
+                    self.page.wait_for_selector("time[datetime]", timeout=5000)
+                    time_element = self.page.locator("time[datetime]").first
                     dt_str = time_element.get_attribute("datetime")
                     
-                    if not dt_str: 
-                        print(f"  Could not find datetime on {full_url}")
-                        continue
+                    if not dt_str: continue
 
-                    # ISO format: 2023-10-27T10:00:00.000Z
-                    post_date = datetime.fromisoformat(dt_str.replace('Z', '+00:00'))
+                    post_date = datetime.fromisoformat(dt_str.replace('Z', '+00:00')).replace(tzinfo=None)
+                    is_recent = post_date > cutoff_date.replace(tzinfo=None)
                     
-                    if post_date.replace(tzinfo=None) > cutoff_date.replace(tzinfo=None):
-                        recent_posts.append(full_url)
-                        print(f"  Found recent post: {full_url}")
-                    else:
-                        print("  Post too old, stopping check for this user.")
-                        break 
+                    info = {
+                        "url": post_url,
+                        "date": post_date.strftime("%Y-%m-%d %H:%M:%S"),
+                        "is_recent": is_recent
+                    }
+                    all_checked_data.append(info)
+                    
+                    status_icon = "✅" if is_recent else "⚪️"
+                    print(f"  {status_icon} {post_url} ({info['date']})")
+
                 except Exception as e:
-                     print(f"  Error checking post {full_url}: {e}")
+                     print(f"  Error checking post {post_url}: {e}")
             
-            return recent_posts
+            return all_checked_data
             
         except Exception as e:
              print(f"❌ Error checking {username}: {e}")

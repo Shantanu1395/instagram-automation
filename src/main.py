@@ -8,6 +8,7 @@ from src.instagram import InstagramBot
 
 import psutil
 import time
+from datetime import datetime
 
 def get_process_stats():
     process = psutil.Process(os.getpid())
@@ -63,20 +64,32 @@ def main():
         output_results = []
         for i, user in enumerate(influencers):
             print(f"\n[{i+1}/{len(influencers)}] Processing @{user}...")
-            # check_posts_for_user now defaults to max_posts=6 (updated in instagram.py)
-            recent_posts = bot.check_posts_for_user(user, days=1)
+            # check_posts_for_user now returns a list of dictionaries with date and status
+            all_posts = bot.check_posts_for_user(user, days=1, max_posts=6)
             
-            if recent_posts:
-                output_results.append(f"@{user}:\n" + "\n".join([f"  - {p}" for p in recent_posts]))
+            user_log = [f"@{user}:"]
+            recent_found = False
+            
+            if all_posts:
+                for p in all_posts:
+                    status = "[RECENT]" if p['is_recent'] else "[OLD]"
+                    if p['is_recent']: recent_found = True
+                    user_log.append(f"  {status} {p['date']} - {p['url']}")
             else:
-                output_results.append(f"@{user}: No recent posts in last 24h.")
+                user_log.append("  No posts found on profile.")
+            
+            if not recent_found and all_posts:
+                 user_log.append("  (No posts in the last 24h among top 6)")
+                 
+            output_results.append("\n".join(user_log))
         
         # 4. Save Final Report
         with open("influencer_updates_last_24h.txt", "w") as f:
-            f.write("=== Instagram Updates (Last 24 Hours) ===\n\n")
+            f.write("=== Instagram Updates Detailed Report (Last 24 Hours) ===\n")
+            f.write(f"Generated at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
             f.write("\n\n".join(output_results))
         
-        print("\n✅ Job Complete. Report saved to influencer_updates_last_24h.txt")
+        print("\n✅ Job Complete. Detailed report saved to influencer_updates_last_24h.txt")
         
     except KeyboardInterrupt:
         print("\nJob interrupted by user.")
