@@ -39,8 +39,9 @@ def main():
     psutil.cpu_percent(interval=None) # Initialize CPU tracking
     
     # Initialize Browser
-    print("Starting Browser...")
-    browser_mgr = BrowserManager(headless=False)
+    headless_mode = os.getenv("HEADLESS", "false").lower() == "true"
+    print(f"Starting Browser (Headless: {headless_mode})...")
+    browser_mgr = BrowserManager(headless=headless_mode)
     page = browser_mgr.start()
     
     try:
