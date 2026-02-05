@@ -1,0 +1,28 @@
+{
+  "login": {
+    "username_input": "input[name='username']",
+    "password_input": "input[name='password']",
+    "login_button": "button[type='submit']",
+    "error_alert": "p[id='slfErrorAlert']"
+  },
+  "home": {
+    "not_now_button": "//button[contains(text(), 'Not Now')]",
+    "search_icon": "svg[aria-label='Search']",
+    "profile_icon": "a[href='/{username}/']"
+  },
+  "profile": {
+    "following_link": "a[href*='/following/']",
+    "posts_tab": "a[href*='/reels/']" 
+  },
+  "following_modal": {
+    "modal_dialog": "div[role='dialog']",
+    "user_list_item": "div[role='dialog'] a[role='link'][href^='/']",
+    "dialog_title": "div[role='dialog'] h1"
+  },
+  "post": {
+    "modal": "div[role='dialog']",
+    "time_element": "time[datetime]",
+    "like_button": "span svg[aria-label='Like']",
+    "comment_button": "span svg[aria-label='Comment']"
+  }
+}
