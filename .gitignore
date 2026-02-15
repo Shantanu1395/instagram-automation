@@ -4,6 +4,12 @@ __pycache__/
 *$py.class
 
 chrome_data/
+audio_files/
+transcriptions/
+fragments/
+*.png
+*.html
+instagram_cookies.txt
 # C extensions
 *.so
 

@@ -218,7 +218,7 @@ class InstagramBot:
                 # If not cached, navigate and fetch
                 self.page.goto(post_url, wait_until="domcontentloaded")
                 try:
-                    self.page.wait_for_selector("time[datetime]", timeout=5000)
+                    self.page.wait_for_selector("time[datetime]", timeout=10000)
                     time_element = self.page.locator("time[datetime]").first
                     dt_str = time_element.get_attribute("datetime")
                     

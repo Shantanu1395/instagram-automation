@@ -1,38 +1,43 @@
 === Recent Instagram Links Only (Last 24 Hours) ===
-Generated at: 2026-02-15 18:46:21
+Generated at: 2026-02-16 00:12:33
 
-@v.i.s.h.ai:
-  - https://www.instagram.com/v.i.s.h.ai/reel/DUx1c36k587
-
-@parasmadan.in:
-  - https://www.instagram.com/parasmadan.in/reel/DUx0JcZCOuC
+@thevarunmayya:
+  - https://www.instagram.com/thevarunmayya/reel/DUyB6TMASG2
 
 @codewithnishchal:
   - https://www.instagram.com/codewithnishchal/reel/DUxuXoOEZz4
 
-@mattganzak:
-  - https://www.instagram.com/mattganzak/reel/DUwOWu5AajY
+@thevibefounder:
+  - https://www.instagram.com/thevibefounder/reel/DUyT619kup8
 
-@ta.ha_k:
-  - https://www.instagram.com/ta.ha_k/reel/DUxPHz7ktgO
+@mattganzak:
+  - https://www.instagram.com/mattganzak/reel/DUyV04pgY0l
+
+@nishcodezz:
+  - https://www.instagram.com/nishcodezz/reel/DUyHMZ1ExnP
+
+@coder.s:
+  - https://www.instagram.com/coder.s/reel/DUySxqRjEG8
 
 @builtbyprajwal:
+  - https://www.instagram.com/builtbyprajwal/reel/DUx8JhUiB9b
   - https://www.instagram.com/builtbyprajwal/reel/DUxc45oCPKn
 
 @sarang.tech:
+  - https://www.instagram.com/sarang.tech/reel/DUyIgORAfkf
   - https://www.instagram.com/sarang.tech/reel/DUw1QBogRav
 
 @thediraxter:
-  - https://www.instagram.com/thediraxter/reel/DUxsNf_kyH5
+  - https://www.instagram.com/thediraxter/reel/DUx-sT9E3o7
 
-@forgoodcode:
-  - https://www.instagram.com/forgoodcode/p/DUxxOeyEeG7
-
-@techonfreak:
-  - https://www.instagram.com/techonfreak/reel/DUxm3t4kQnG
+@drcintas:
+  - https://www.instagram.com/drcintas/reel/DUyKg7pDZJT
 
 @iamkylebalmer:
-  - https://www.instagram.com/iamkylebalmer/reel/DUwZNsCjLv1
+  - https://www.instagram.com/iamkylebalmer/reel/DUyZs6mjFcY
+
+@theakshattongia:
+  - https://www.instagram.com/theakshattongia/reel/DUyDJQSCc-b
 
 @apurv_sngh:
   - https://www.instagram.com/apurv_sngh/p/DUxIWgWjPpo
@@ -40,14 +45,18 @@ Generated at: 2026-02-15 18:46:21
 @ayushman.pandita:
   - https://www.instagram.com/ayushman.pandita/reel/DUx5qe_koRg
 
+@realchaseai:
+  - https://www.instagram.com/realchaseai/reel/DUyFLSDCD2a
+
 @jake_ghl:
   - https://www.instagram.com/jake_ghl/reel/DUwlwqhj2ns
-  - https://www.instagram.com/jake_ghl/reel/DUwRDFMj_a9
+
+@promptwarrior:
+  - https://www.instagram.com/promptwarrior/reel/DUya6eQjLF9
 
 @anipottsbuilds:
   - https://www.instagram.com/anipottsbuilds/reel/DUwzko9DGHR
 
-@sina.growthtech:
-  - https://www.instagram.com/sina.growthtech/reel/DUwbISCkvRK
-  - https://www.instagram.com/sina.growthtech/reel/DUwSpD3Eg2N
-  - https://www.instagram.com/sina.growthtech/reel/DUwLppTErV0
+@speedy_devv:
+  - https://www.instagram.com/speedy_devv/reel/DUyIzXrid_x
+  - https://www.instagram.com/speedy_devv/reel/DUvsxKFjKsA
