@@ -44,7 +44,6 @@ drcintas
 gkcs__
 engineerinazure
 forgoodcode
-techonfreak
 byjackprice
 yoitsloyal
 iamkylebalmer
