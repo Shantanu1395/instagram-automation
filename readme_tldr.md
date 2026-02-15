@@ -5,4 +5,7 @@ At the end I want this file which contains all the influencers and their posts i
 Last time i saw that due non-properly closed instances the cpu utilisation went up
 Also suggest me how much time / memory / cpu did it take to run whole automation
 
-export IG_USERNAME=shant.a.n.u && export IG_PASSWORD=ThisIsTheTechAccount@2026 && ./venv/bin/python src/main.py
+export IG_USERNAME=moltbot.exe && export IG_PASSWORD=ThisIsTheTechAccount@2026 && ./venv/bin/python /Users/ssaini/Documents/Playground/InstagramAutomation/src/main.py
+
+
+---- 
