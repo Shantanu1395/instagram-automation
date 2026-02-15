@@ -7,5 +7,5 @@ Also suggest me how much time / memory / cpu did it take to run whole automation
 
 export IG_USERNAME=moltbot.exe && export IG_PASSWORD=ThisIsTheTechAccount@2026 && ./venv/bin/python /Users/ssaini/Documents/Playground/InstagramAutomation/src/main.py
 
-
+export IG_USERNAME=moltbot.exe && export IG_PASSWORD=ThisIsTheTechAccount@2026 && export HEADLESS=true && ./venv/bin/python run_audio_extraction.py
 ---- 

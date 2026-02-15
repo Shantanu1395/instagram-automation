@@ -30,32 +30,51 @@ class InstagramBot:
     def login_if_needed(self, username, password):
         print("Checking login state...")
         try:
-            self.page.goto("https://www.instagram.com/", wait_until="domcontentloaded")
+            self.page.goto("https://www.instagram.com/", wait_until="domcontentloaded", timeout=60000)
             
-            # Check for multiple possible logged-in indicators
-            indicators = [
-                self.selectors['home']['search_icon'],
-                "a[href='/']", # Home link
-                "a[href='/direct/inbox/']" # Inbox
-            ]
-            
-            found = False
-            for indicator in indicators:
-                try:
-                    self.page.wait_for_selector(indicator, timeout=3000)
-                    found = True
-                    break
-                except:
-                    continue
-            
-            if found:
-                print("✅ Already logged in.")
-                return
-            else:
-                print("Not logged in. Proceeding to login.")
+            # Check if we are on the login page vs home page
+            # If we see the username input, we are definitely NOT logged in
+            try:
+                if self.page.locator(self.selectors['login']['username_input']).count() > 0:
+                    print("Login form detected. Proceeding to login.")
+                else:
+                    # Check for logged-in indicators with a bit more patience
+                    indicators = [
+                        self.selectors['home']['search_icon'],
+                        "a[href='/']", 
+                        "a[href='/direct/inbox/']",
+                        "svg[aria-label='New post']"
+                    ]
+                    
+                    for indicator in indicators:
+                        if self.page.locator(indicator).count() > 0:
+                            print("✅ Already logged in (detected via indicator).")
+                            return
+                    
+                    # One more wait just in case
+                    self.page.wait_for_timeout(2000)
+                    if self.page.locator(self.selectors['home']['search_icon']).count() > 0:
+                        print("✅ Already logged in (detected after wait).")
+                        return
 
-            # Perform Login
+            except:
+                pass
+
+            # If we reach here, we might need to login
+            print("Not obviously logged in. Navigating to login page.")
             self.page.goto("https://www.instagram.com/accounts/login/")
+            
+            # Wait for the username field to appear
+            try:
+                self.page.wait_for_selector(self.selectors['login']['username_input'], timeout=10000)
+            except:
+                # If it's still not there, maybe we ARE logged in but indicators failed
+                if self.page.locator(self.selectors['home']['search_icon']).count() > 0:
+                    print("✅ Appearing to be logged in after all.")
+                    return
+                else:
+                    raise Exception("Could not find login fields or home page indicators.")
+
             self.page.fill(self.selectors['login']['username_input'], username)
             self.page.fill(self.selectors['login']['password_input'], password)
             self.page.click(self.selectors['login']['login_button'])
