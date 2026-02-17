@@ -7,7 +7,10 @@ export IG_USERNAME=${IG_USERNAME:-"moltbot.exe"}
 export IG_PASSWORD=${IG_PASSWORD:-"ThisIsTheTechAccount@2026"}
 export HEADLESS=false
 
-echo "🚀 Starting Full Instagram Automation Pipeline..."
+# Generate a unique RUN_ID for this execution (Timestamp)
+export RUN_ID=$(date +"%Y%m%d_%H%M%S")
+
+echo "🚀 Starting Full Instagram Automation Pipeline (Run: $RUN_ID)..."
 
 # 2. Step 1: Fetch recent Reel links
 echo -e "\n--- Step 1: Fetching recent posts (last 24h) ---"

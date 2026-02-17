@@ -6,8 +6,8 @@ def extract_reels(input_file, output_file):
         content = f.read()
     
     # Matches URLs like https://www.instagram.com/username/reel/CODE/
-    # Also handles /p/ links just in case, though user specified reels
-    links = re.findall(r'https://www\.instagram\.com/[^/]+/(?:reel|p)/[A-Za-z0-9_-]+', content)
+    # Also handles /p/ and /tv/ links
+    links = re.findall(r'https://www\.instagram\.com/[^/]+/(?:reel|p|tv)/[A-Za-z0-9_-]+', content)
     
     # Remove duplicates while preserving order
     unique_links = []

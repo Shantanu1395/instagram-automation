@@ -46,7 +46,7 @@ def main():
         try:
             with open(cache_file, "r") as f:
                 cache = json.load(f)
-            print(f"Loaded cache with {len(cache)} existing post dates.")
+            print(f"Loaded cache with {len(cache)} existing post entries.")
         except Exception as e:
             print(f"Could not load cache: {e}")
 
@@ -75,22 +75,18 @@ def main():
         
         for i, user in enumerate(influencers):
             print(f"\n[{i+1}/{len(influencers)}] Processing @{user}...")
-            all_posts = bot.check_posts_for_user(user, days=1, max_posts=6, cache=cache)
+            # check_posts_for_user now only returns posts that are NOT in cache and ARE recent (<24h)
+            new_recent_posts = bot.check_posts_for_user(user, days=1, max_posts=6, cache=cache)
             
             user_log = [f"@{user}:"]
             user_recent_links = []
             
-            if all_posts:
-                for p in all_posts:
-                    status = "[RECENT]" if p['is_recent'] else "[OLD]"
-                    if p['is_recent']:
-                        user_recent_links.append(f"  - {p['url']}")
-                    user_log.append(f"  {status} {p['date']} - {p['url']}")
+            if new_recent_posts:
+                for p in new_recent_posts:
+                    user_recent_links.append(f"  - {p['url']}")
+                    user_log.append(f"  [NEW RECENT] {p['date']} - {p['url']}")
             else:
-                user_log.append("  No posts found on profile.")
-            
-            if not user_recent_links and all_posts:
-                  user_log.append("  (No posts in the last 24h among top 6)")
+                user_log.append("  No new recent posts discovered in this run.")
                  
             detailed_results.append("\n".join(user_log))
             
@@ -106,22 +102,15 @@ def main():
 
         # 5. Save Recent Links Only Report
         with open("recent_links_only.txt", "w") as f:
-            f.write("=== Recent Instagram Links Only (Last 24 Hours) ===\n")
-            f.write(f"Generated at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
             if recent_only_results:
+                f.write("=== Recent Instagram Links Only (Last 24 Hours) ===\n")
+                f.write(f"Generated at: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
                 f.write("\n\n".join(recent_only_results))
             else:
-                f.write("No new updates found in this run.")
-
-        # 6. Save Updated Cache
-        if not os.path.exists("data"): os.makedirs("data")
-        with open(cache_file, "w") as f:
-            json.dump(cache, f, indent=2)
-        
+                # We leave it empty or note no updates so run_audio_extraction knows nothing to do
+                f.write("") 
         print(f"\n✅ Job Complete.")
-        print("   - Detailed report: influencer_updates_last_24h.txt")
-        print("   - Recent links:    recent_links_only.txt")
-        print(f"   - Cache updated:   {cache_file}")
+        print(f"   - Identified {len(recent_only_results)} influencers with new posts.")
         
     except KeyboardInterrupt:
         print("\nJob interrupted by user.")
@@ -130,7 +119,14 @@ def main():
         try: page.screenshot(path="data/fatal_error.png")
         except: pass
     finally:
-        # Performance Report (Same as before)
+        # 6. Save Updated Cache (even if run was interrupted)
+        if cache:
+            if not os.path.exists("data"): os.makedirs("data")
+            with open(cache_file, "w") as f:
+                json.dump(cache, f, indent=2)
+            print(f"   - Cache updated: {cache_file} (Total: {len(cache)} entries)")
+
+        # Performance Report
         end_time = time.time()
         elapsed = end_time - start_time
         stats = get_process_stats()

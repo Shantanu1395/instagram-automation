@@ -12,3 +12,5 @@ export IG_USERNAME=moltbot.exe && export IG_PASSWORD=ThisIsTheTechAccount@2026 &
 ./venv/bin/python run_transcription.py
 
 ./venv/bin/python summarize_news.py
+
+./run_full_pipeline.sh

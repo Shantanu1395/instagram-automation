@@ -196,26 +196,12 @@ class InstagramBot:
             all_checked_data = [] 
             
             for post_url in unique_urls:
-                # OPTIMIZATION: Check if we already have this date in cache
-                cached_date_str = cache.get(post_url)
+                # IDEMPOTENCY: If we have seen this URL before, skip it entirely
+                if post_url in cache:
+                    # We don't add it to all_checked_data so it won't appear in the current run's results
+                    continue
                 
-                if cached_date_str:
-                    try:
-                        post_date = datetime.fromisoformat(cached_date_str)
-                        is_recent = post_date > cutoff_date.replace(tzinfo=None)
-                        
-                        info = {
-                            "url": post_url,
-                            "date": cached_date_str,
-                            "is_recent": is_recent
-                        }
-                        all_checked_data.append(info)
-                        print(f"  ⚡️ Cached: {post_url} ({cached_date_str}) {'[RECENT]' if is_recent else '[OLD]'}")
-                        continue # Skip navigation!
-                    except ValueError:
-                        pass # If cache is corrupt, just re-fetch
-                
-                # If not cached, navigate and fetch
+                # If not cached, navigate and fetch the date
                 self.page.goto(post_url, wait_until="domcontentloaded")
                 try:
                     self.page.wait_for_selector("time[datetime]", timeout=10000)
@@ -228,18 +214,21 @@ class InstagramBot:
                     is_recent = post_date > cutoff_date.replace(tzinfo=None)
                     
                     date_str = post_date.strftime("%Y-%m-%d %H:%M:%S")
-                    info = {
-                        "url": post_url,
-                        "date": date_str,
-                        "is_recent": is_recent
-                    }
-                    all_checked_data.append(info)
                     
-                    # Update the cache object (it's passed by reference)
+                    # Store in cache so we never navigate to this specific URL again
                     cache[post_url] = date_str
                     
-                    status_icon = "✅" if is_recent else "⚪️"
-                    print(f"  {status_icon} {post_url} ({date_str})")
+                    # We only return it for processing if it is NEW and RECENT
+                    if is_recent:
+                        info = {
+                            "url": post_url,
+                            "date": date_str,
+                            "is_recent": True
+                        }
+                        all_checked_data.append(info)
+                        print(f"  ✅ [NEW] {post_url} ({date_str})")
+                    else:
+                        print(f"  ⚪️ [OLD] {post_url} ({date_str}) - Saved to cache.")
 
                 except Exception as e:
                      print(f"  Error checking post {post_url}: {e}")

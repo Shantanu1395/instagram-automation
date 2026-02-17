@@ -4,9 +4,13 @@ import json
 import time
 
 class Transcriber:
-    def __init__(self, model_name="base", output_dir="transcriptions"):
+    def __init__(self, model_name="base", output_base_dir="transcriptions"):
         self.model_name = model_name
-        self.output_dir = output_dir
+        
+        # Determine specific run folder
+        run_id = os.getenv("RUN_ID", time.strftime("%Y%m%d_%H%M%S"))
+        self.output_dir = os.path.join(output_base_dir, run_id)
+        
         if not os.path.exists(self.output_dir):
             os.makedirs(self.output_dir)
         print(f"Loading Whisper model '{model_name}'...")
@@ -67,8 +71,10 @@ def process_audio_files(extraction_results_path, model_name="base"):
                 "transcription": text
             })
             
-    # Save a master JSON with all transcriptions
-    with open("transcriptions/all_transcriptions.json", "w") as f:
+    # Save a master JSON with all transcriptions in the dated folder
+    all_trans_path = os.path.join(transcriber.output_dir, "all_transcriptions.json")
+    with open(all_trans_path, "w") as f:
         json.dump(transcription_data, f, indent=2)
     
-    print(f"\n✨ All transcriptions completed and saved to transcriptions/ directory.")
+    print(f"\n✨ All transcriptions completed and saved to: {transcriber.output_dir}")
+    return all_trans_path

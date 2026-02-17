@@ -30,15 +30,21 @@ def main():
         # Login if needed (usually persistent context handles this, but good to check)
         bot.login_if_needed(username, password)
         
+        source_file = "recent_links_only.txt"
         reels_file = "reels_only.txt"
-        if not os.path.exists(reels_file):
-            print(f"Error: {reels_file} not found. Run extract_links.py first.")
-            # Try to run it automatically
-            from extract_links import extract_reels
-            if os.path.exists("recent_links_only.txt"):
-                extract_reels("recent_links_only.txt", "reels_only.txt")
-            else:
-                 return
+        
+        if not os.path.exists(source_file):
+            print(f"Error: {source_file} not found. Run src/main.py first.")
+            return
+
+        # Always extract fresh reels from the latest report
+        print(f"Syncing {reels_file} with {source_file}...")
+        from extract_links import extract_reels
+        extract_reels(source_file, reels_file)
+        
+        if not os.path.exists(reels_file) or os.path.getsize(reels_file) == 0:
+            print("No new reels to process.")
+            return
 
         results = process_reels_from_file(reels_file, browser_mgr)
         
