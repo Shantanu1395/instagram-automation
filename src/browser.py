@@ -23,7 +23,15 @@ class BrowserManager:
             args=[
                 "--disable-blink-features=AutomationControlled",
                 "--no-sandbox",
-                "--disable-infobars"
+                "--disable-infobars",
+                "--disable-dev-shm-usage",
+                "--disable-browser-side-navigation",
+                "--disable-gpu",
+                "--no-first-run",
+                "--no-zygote",
+                "--disable-setuid-sandbox",
+                "--ignore-certificate-errors",
+                "--disable-extensions"
             ]
         )
         

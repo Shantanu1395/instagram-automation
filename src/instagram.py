@@ -3,11 +3,13 @@ import os
 from datetime import datetime, timedelta
 from playwright.sync_api import Page, TimeoutError
 from src.utils import load_selectors
+from src.human_behavior import HumanBehavior
 
 class InstagramBot:
     def __init__(self, page: Page):
         self.page = page
         self.selectors = load_selectors()
+        self.human = HumanBehavior(page)
         self.data_dir = "data"
         if not os.path.exists(self.data_dir):
             os.makedirs(self.data_dir)
@@ -75,18 +77,18 @@ class InstagramBot:
                 else:
                     raise Exception("Could not find login fields or home page indicators.")
 
-            self.page.fill(self.selectors['login']['username_input'], username)
-            self.page.fill(self.selectors['login']['password_input'], password)
-            self.page.click(self.selectors['login']['login_button'])
+            self.human.human_type(self.selectors['login']['username_input'], username)
+            self.human.human_type(self.selectors['login']['password_input'], password)
+            self.human.click_element(self.selectors['login']['login_button'])
             
             # Wait for login to complete
             self.page.wait_for_selector(self.selectors['home']['search_icon'], timeout=20000)
             print("✅ Login successful.")
             
             # Handle "Save Login Info" or "Turn on Notifications" modals if they appear
-            time.sleep(3)
+            self.human.random_sleep(3, 5)
             if self.page.locator(self.selectors['home']['not_now_button']).count() > 0:
-                 self.page.locator(self.selectors['home']['not_now_button']).click()
+                 self.human.click_element(self.selectors['home']['not_now_button'])
             
         except Exception as e:
             self._capture_failure("login")
@@ -98,9 +100,10 @@ class InstagramBot:
         try:
             # Go to profile
             self.page.goto(f"https://www.instagram.com/{my_username}/")
+            self.human.random_sleep(2, 4)
             
             # Click 'following' link
-            self.page.click(f"a[href*='/{my_username}/following/']")
+            self.human.click_element(f"a[href*='/{my_username}/following/']")
             
             # Wait for modal
             self.page.wait_for_selector(self.selectors['following_modal']['modal_dialog'])
@@ -153,9 +156,9 @@ class InstagramBot:
             self.page.goto(f"https://www.instagram.com/{username}/", wait_until="domcontentloaded")
             
             # Brief wait then scroll to trigger grid loading
-            time.sleep(3)
-            self.page.mouse.wheel(0, 1000)
-            time.sleep(2)
+            self.human.random_sleep(2, 4)
+            self.human.scroll_naturally(800)
+            self.human.random_sleep(1, 3)
 
             # Check for private account (simple text check)
             if "This Account is Private" in self.page.content():
@@ -202,7 +205,11 @@ class InstagramBot:
                     continue
                 
                 # If not cached, navigate and fetch the date
+                self.human.random_sleep(2, 5)
                 self.page.goto(post_url, wait_until="domcontentloaded")
+                self.human.random_sleep(1, 2)
+                self.human.scroll_naturally(300)
+                
                 try:
                     self.page.wait_for_selector("time[datetime]", timeout=10000)
                     time_element = self.page.locator("time[datetime]").first
